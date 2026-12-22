@@ -11,9 +11,9 @@ const Register = () => {
   const [passwordError, setPasswordError] = useState("");
   const {
     createUser,
-    setUser,
-    user,
     updateUser,
+    verifyEmail,
+    logOut,
 
     googleAuthProvider,
   } = use(AuthContext);
@@ -47,17 +47,16 @@ const Register = () => {
     createUser(email, password)
       .then(() => {
         updateUser({ displayName: name, photoURL })
-          .then(() => {
-            setUser({ ...user, displayName: name, email, photoURL }); // update Navbar
-            Swal.fire({
-              position: "top-end",
-              icon: "success",
-              title: "Successful Sign Up",
-              showConfirmButton: false,
-              timer: 1500,
-            });
-            e.target.reset();
-            navigate("/home");
+          .then(async () => {
+            // The account can be used once the email is confirmed
+            await verifyEmail();
+            await logOut();
+            Swal.fire(
+              "Successful Sign Up",
+              "Open the link we sent to your email, then log in.",
+              "success"
+            );
+            navigate("/login");
           })
           .catch((err) => toast.error(err.message));
       })

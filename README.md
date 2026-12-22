@@ -4,7 +4,7 @@ Habit Tracker is a full-stack web app for building daily habits. Users add their
 
 ## Features
 
-- Sign in with email and password or with Google (Firebase Authentication)
+- Sign in with a confirmed email and password or with Google (Firebase Authentication)
 - Add, edit and delete your own habits
 - Mark a habit complete once a day, with an automatic streak count
 - Charts for 30-day progress and streak comparison

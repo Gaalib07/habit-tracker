@@ -8,7 +8,7 @@ import Swal from "sweetalert2";
 const Login = () => {
   const [showPass, setShowPass] = useState(false);
 
-  const { loginUser, googleAuthProvider } = use(AuthContext);
+  const { loginUser, googleAuthProvider, verifyEmail, logOut } = use(AuthContext);
   const [passwordError, setPasswordError] = useState("");
   const navigate = useNavigate();
 
@@ -16,12 +16,22 @@ const Login = () => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log({ email, password });
 
     // login
 
     loginUser(email, password)
-      .then((result) => {
+      .then(async ({ user }) => {
+        if (!user.emailVerified) {
+          // Firebase limits how often this email can be sent, so ignore a failure
+          await verifyEmail().catch(() => {});
+          await logOut();
+          Swal.fire(
+            "Verify your email",
+            "Open the link we sent to your email, then log in again.",
+            "info"
+          );
+          return;
+        }
         Swal.fire({
           position: "top-end",
           icon: "success",
@@ -47,8 +57,7 @@ const Login = () => {
 
   const handleGoogleAuth = () => {
     googleAuthProvider()
-      .then((result) => {
-        console.log(result);
+      .then(() => {
         Swal.fire({
           position: "top-end",
           icon: "success",

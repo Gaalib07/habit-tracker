@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCdNGZQ3c75d3x5GhZBrgVNmeCi3MRZFsw",
-  authDomain: "habit-tracker-59d38.firebaseapp.com",
-  projectId: "habit-tracker-59d38",
-  storageBucket: "habit-tracker-59d38.firebasestorage.app",
-  messagingSenderId: "30283906237",
-  appId: "1:30283906237:web:c3665863b1ddde7b578bd4"
+  apiKey: "AIzaSyC2w_xLnoNud5G36YCtsAlUuc_sMLd_V8Y",
+  authDomain: "habit-tracker-21961.firebaseapp.com",
+  projectId: "habit-tracker-21961",
+  storageBucket: "habit-tracker-21961.firebasestorage.app",
+  messagingSenderId: "733700820328",
+  appId: "1:733700820328:web:8d0b4c52f43609a9a19add"
 };
 
 // Initialize Firebase

@@ -6,7 +6,7 @@ const admin = require("firebase-admin");
 
 // Checking ID tokens only needs the project id, not a service account
 admin.initializeApp({
-  projectId: process.env.FIREBASE_PROJECT_ID || "habit-tracker-59d38",
+  projectId: process.env.FIREBASE_PROJECT_ID || "habit-tracker-21961",
 });
 
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
@@ -23,6 +23,10 @@ const verifyFBToken = async (req, res, next) => {
   }
   try {
     const decoded = await admin.auth().verifyIdToken(token);
+    // Habits belong to an email address, so its owner must be proven
+    if (!decoded.email_verified) {
+      return res.status(403).send({ message: "Please verify your email first" });
+    }
     req.decoded_email = decoded.email;
   } catch (error) {
     return res.status(401).send({ message: "unauthorized access" });
