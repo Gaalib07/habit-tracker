@@ -1,6 +1,6 @@
 import React from 'react';
 import Navbar from '../Components/Navabr/Navbar';
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import Footer from '../Components/Footer/Footer';
 
 const RootLayout = () => {
@@ -16,6 +16,7 @@ const RootLayout = () => {
               <footer>
                 <Footer></Footer>
               </footer>
+              <ScrollRestoration></ScrollRestoration>
         </div>
     );
 };

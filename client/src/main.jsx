@@ -15,6 +15,14 @@ import Signup from "./Pages/Auth/Register.jsx";
 import Login from "./Pages/Auth/Login.jsx";
 import PrivateRoute from "./PrivateRoute/PrivateRoute.jsx";
 import HabitDetails from "./Components/Habit/HabitDetails.jsx";
+import About from "./Pages/Info/About.jsx";
+import HowItWorks from "./Pages/Info/HowItWorks.jsx";
+import Pricing from "./Pages/Info/Pricing.jsx";
+import Testimonials from "./Pages/Info/Testimonials.jsx";
+import Blog from "./Pages/Info/Blog.jsx";
+import HabitGuide from "./Pages/Info/HabitGuide.jsx";
+import Community from "./Pages/Info/Community.jsx";
+import Faqs from "./Pages/Info/Faqs.jsx";
 import API_URL from "./apiUrl";
 
 const router = createBrowserRouter([
@@ -79,6 +87,38 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element: <Login></Login>,
+      },
+      {
+        path: "/about",
+        element: <About></About>,
+      },
+      {
+        path: "/how-it-works",
+        element: <HowItWorks></HowItWorks>,
+      },
+      {
+        path: "/pricing",
+        element: <Pricing></Pricing>,
+      },
+      {
+        path: "/testimonials",
+        element: <Testimonials></Testimonials>,
+      },
+      {
+        path: "/blog",
+        element: <Blog></Blog>,
+      },
+      {
+        path: "/habit-guide",
+        element: <HabitGuide></HabitGuide>,
+      },
+      {
+        path: "/community",
+        element: <Community></Community>,
+      },
+      {
+        path: "/faqs",
+        element: <Faqs></Faqs>,
       },
     ],
   },

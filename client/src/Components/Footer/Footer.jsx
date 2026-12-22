@@ -1,4 +1,19 @@
 import React from "react";
+import { Link } from "react-router";
+
+const exploreLinks = [
+  { name: "About Us", path: "/about" },
+  { name: "How It Works", path: "/how-it-works" },
+  { name: "Pricing", path: "/pricing" },
+  { name: "Testimonials", path: "/testimonials" },
+];
+
+const resourceLinks = [
+  { name: "Blog & Tips", path: "/blog" },
+  { name: "Habit Building Guide", path: "/habit-guide" },
+  { name: "Community Forum", path: "/community" },
+  { name: "FAQs", path: "/faqs" },
+];
 
 const Footer = () => {
   return (
@@ -58,18 +73,16 @@ const Footer = () => {
               Explore
             </p>
             <ul className="mt-5 space-y-3">
-              {["About Us", "How It Works", "Pricing", "Testimonials"].map(
-                (item, i) => (
-                  <li key={i}>
-                    <a
-                      href="#"
-                      className="text-gray-300 hover:text-green-400 transition-colors"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
+              {exploreLinks.map(({ name, path }) => (
+                <li key={path}>
+                  <Link
+                    to={path}
+                    className="text-gray-300 hover:text-green-400 transition-colors"
+                  >
+                    {name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -79,19 +92,14 @@ const Footer = () => {
               Resources
             </p>
             <ul className="mt-5 space-y-3">
-              {[
-                "Blog & Tips",
-                "Habit Building Guide",
-                "Community Forum",
-                "FAQs",
-              ].map((item, i) => (
-                <li key={i}>
-                  <a
-                    href="#"
+              {resourceLinks.map(({ name, path }) => (
+                <li key={path}>
+                  <Link
+                    to={path}
                     className="text-gray-300 hover:text-green-400 transition-colors"
                   >
-                    {item}
-                  </a>
+                    {name}
+                  </Link>
                 </li>
               ))}
             </ul>
