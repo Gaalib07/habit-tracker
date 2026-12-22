@@ -52,7 +52,8 @@ The website uses the hosted server by default. To use your local server, create 
 
 | Method | Route | Access |
 | --- | --- | --- |
-| GET | `/habits`, `/habits/limited`, `/habits/:id` | Public |
+| GET | `/habits`, `/habits/limited`, `/habits/:id` | Public, without creators' emails |
+| GET | `/habits/mine`, `/habits/:id/owner` | Signed-in user |
 | POST | `/habits` | Signed-in user |
 | PUT | `/habits/:id` | The habit's creator |
 | DELETE | `/habits/:id` | The habit's creator |

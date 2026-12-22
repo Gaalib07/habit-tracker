@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router";
 
 const Habit = ({ habit }) => {
-  const { createdBy, description, title, image, _id } = habit;
+  const { userName, description, title, image, _id } = habit;
 
   return (
     <motion.div
@@ -51,7 +51,7 @@ const Habit = ({ habit }) => {
         {/* Footer: Creator + Button */}
         <div className="flex justify-between items-center pt-4 mt-auto">
           <span className="text-xs text-gray-500 font-medium">
-            By {createdBy || "Unknown"}
+            By {userName || "a HabitTracker user"}
           </span>
 
           <Link to={`/habit-details/${_id}`}>

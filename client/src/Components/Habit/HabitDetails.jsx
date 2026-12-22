@@ -17,13 +17,13 @@ const HabitDetails = () => {
     description,
     image,
     category,
-    createdBy,
+    userName,
     createdAt,
     completionHistory = [],
     streak = 0,
   } = habit || {};
 
-  const isOwner = createdBy === user?.email;
+  const [isOwner, setIsOwner] = useState(false);
 
   const [isCompleted, setIsCompleted] = useState(false);
   const [updatedHabit, setUpdatedHabit] = useState(habit);
@@ -34,6 +34,14 @@ const HabitDetails = () => {
       setIsCompleted(true);
     }
   }, [completionHistory]);
+
+  useEffect(() => {
+    if (!_id || !user) return;
+    api
+      .get(`/habits/${_id}/owner`)
+      .then((res) => setIsOwner(res.data.isOwner))
+      .catch(() => setIsOwner(false));
+  }, [_id, user]);
 
   const calculateProgress = () => {
     const today = new Date();
@@ -136,7 +144,7 @@ const HabitDetails = () => {
               <p>
                 Created by:{" "}
                 <span className="font-semibold text-gray-700">
-                  {createdBy || "Unknown User"}
+                  {userName || "a HabitTracker user"}
                 </span>
               </p>
               <p>

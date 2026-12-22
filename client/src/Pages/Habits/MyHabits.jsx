@@ -4,7 +4,7 @@ import { AuthContext } from "../../Provider/AuthProvider";
 import HabitTable from "../../Components/Habit/HabitTable";
 import HabitAnalytics from "../../Components/Analysis/HabitAnlytics";
 import HabitGuideSection from "../../Components/Habit Guide/habitGuideData";
-import API_URL from "../../apiUrl";
+import api from "../../api";
 
 const MyHabits = () => {
   const { user } = useContext(AuthContext);
@@ -12,11 +12,10 @@ const MyHabits = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(
-        `${API_URL}/habits?email=${user.email}`
-      )
-        .then((res) => res.json())
-        .then((data) => setHabits(data));
+      api
+        .get("/habits/mine")
+        .then((res) => setHabits(res.data))
+        .catch((err) => console.error(err));
     }
   }, [user?.email]);
 

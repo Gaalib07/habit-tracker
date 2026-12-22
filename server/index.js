@@ -34,6 +34,9 @@ const verifyFBToken = async (req, res, next) => {
   next();
 };
 
+// Never send creators' email addresses to the public
+const publicFields = { projection: { createdBy: 0 } };
+
 app.get("/", (req, res) => {
   res.send("Habit Tracker server is running");
 });
@@ -74,19 +77,22 @@ async function run() {
     //get method
 
     app.get("/habits", async (req, res) => {
-      const { email } = req.query;
-      const query = {};
-      if (email) {
-        query.createdBy = email;
-      }
-      const result = await habitCollection.find(query).toArray();
+      const result = await habitCollection.find({}, publicFields).toArray();
+      res.send(result);
+    });
+
+    // the signed-in user's own habits
+    app.get("/habits/mine", verifyFBToken, async (req, res) => {
+      const result = await habitCollection
+        .find({ createdBy: req.decoded_email }, publicFields)
+        .toArray();
       res.send(result);
     });
 
     // for 6 data
     app.get("/habits/limited", async (req, res) => {
       const result = await habitCollection
-        .find()
+        .find({}, publicFields)
         .sort({
           createdAt: -1,
         })
@@ -97,9 +103,22 @@ async function run() {
 
     app.get("/habits/:id", async (req, res) => {
       const { id } = req.params;
-      const result = await habitCollection.findOne({ _id: new ObjectId(id) });
+      const result = await habitCollection.findOne(
+        { _id: new ObjectId(id) },
+        publicFields
+      );
 
       res.send(result);
+    });
+
+    // tells the signed-in user whether a habit is theirs
+    app.get("/habits/:id/owner", verifyFBToken, async (req, res) => {
+      const { id } = req.params;
+      const habit = await habitCollection.findOne({
+        _id: new ObjectId(id),
+        createdBy: req.decoded_email,
+      });
+      res.send({ isOwner: Boolean(habit) });
     });
 
     app.post("/habits", verifyFBToken, async (req, res) => {
